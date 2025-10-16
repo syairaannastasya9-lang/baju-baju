@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Website Baju Android</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header {
+      margin-bottom: 30px;
+    }
+
+    .product-container {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      display: inline-block;
+      padding: 20px;
+      width: 320px;
+    }
+
+    .product-container img {
+      width: 300px;
+      height: 400px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .controls {
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #007bff;
+      border: none;
+      color: white;
+      font-size: 16px;
+      padding: 10px 20px;
+      margin: 0 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Baju untuk Perangkat Android</h1>
+  </header>
+
+  <main>
+    <div class="product-container">
+      <img id="product-image" src="https://via.placeholder.com/300x400?text=Baju+1" alt="Baju 1" />
+      <h2 id="product-name">Baju Casual</h2>
+      <p id="product-desc">Baju casual nyaman dipakai untuk aktivitas sehari-hari di perangkat Android.</p>
+    </div>
+
+    <div class="controls">
+      <button id="prev-btn">Sebelumnya</button>
+      <button id="next-btn">Berikutnya</button>
+    </div>
+  </main>
+
+  <script>
+    const products = [
+      {
+        name: "Baju Casual",
+        desc: "Baju casual nyaman dipakai untuk aktivitas sehari-hari di perangkat Android.",
+        img: "https://via.placeholder.com/300x400?text=Baju+1",
+      },
+      {
+        name: "Baju Sport",
+        desc: "Baju sporty yang ringan dan cocok untuk aktivitas olahraga sambil menggunakan Android.",
+        img: "https://via.placeholder.com/300x400?text=Baju+2",
+      },
+      {
+        name: "Baju Formal",
+        desc: "Baju formal elegan untuk tampilan profesional saat menggunakan perangkat Android.",
+        img: "https://via.placeholder.com/300x400?text=Baju+3",
+      },
+    ];
+
+    let currentIndex = 0;
+
+    const productImage = document.getElementById("product-image");
+    const productName = document.getElementById("product-name");
+    const productDesc = document.getElementById("product-desc");
+
+    const prevBtn = document.getElementById("prev-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    function showProduct(index) {
+      const product = products[index];
+      productImage.src = product.img;
+      productImage.alt = product.name;
+      productName.textContent = product.name;
+      productDesc.textContent = product.desc;
+    }
+
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + products.length) % products.length;
+      showProduct(currentIndex);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % products.length;
+      showProduct(currentIndex);
+    });
+
+    // Tampilkan produk pertama saat load
+    showProduct(currentIndex);
+  </script>
+</body>
+</html>
